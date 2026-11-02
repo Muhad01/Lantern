@@ -27,7 +27,8 @@ export async function hashPassword(password: string): Promise<string> {
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
   const [alg, N, r, p, saltB64, hashB64] = stored.split("$");
-  if (alg !== "scrypt") return false;
+  // A malformed stored hash is a failed sign-in, not a crash.
+  if (alg !== "scrypt" || !saltB64 || !hashB64) return false;
   const expected = Buffer.from(hashB64, "base64");
   const actual = await scryptAsync(
     password.normalize("NFKC"),
