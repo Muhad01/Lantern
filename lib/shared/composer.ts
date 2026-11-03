@@ -126,7 +126,8 @@ export const ACCEPT_ATTR = Object.values(FILE_KINDS)
   .join(",");
 
 export function kindForName(name: string): FileKind | null {
-  const ext = name.split(".").pop()?.toLowerCase() ?? "";
+  // A name without a dot (e.g. "pdf") has no extension.
+  const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
   for (const [kind, info] of Object.entries(FILE_KINDS)) {
     if ((info.exts as readonly string[]).includes(ext)) return kind as FileKind;
   }
