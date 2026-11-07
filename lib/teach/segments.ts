@@ -78,7 +78,7 @@ function parseCommand(o: Record<string, unknown>, kind: "pdf" | "whiteboard"): B
   if (name !== "mark_keypoint" && !allowed.includes(name)) return null;
   const c: BoardCommand = { cmd: name };
   const page = num(o.page);
-  if (page) c.page = page;
+  if (page && page > 0) c.page = page;
   const id = str(o.id, 40);
   if (id) c.id = id.replace(/[^\w-]/g, "").slice(0, 40) || undefined;
 
