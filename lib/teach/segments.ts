@@ -48,7 +48,14 @@ export function parseSegment(
             .slice(0, 5)
         : [];
       const answerIndex = num(o.answer_index ?? o.answerIndex);
-      if (!question || options.length < 2 || answerIndex === undefined || answerIndex >= options.length)
+      if (
+        !question ||
+        options.length < 2 ||
+        answerIndex === undefined ||
+        !Number.isInteger(answerIndex) ||
+        answerIndex < 0 ||
+        answerIndex >= options.length
+      )
         return null;
       return { seg: { type: "quick_check", question, options }, check: { question, options, answerIndex } };
     }
