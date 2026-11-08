@@ -16,10 +16,9 @@ import {
   type Level,
   type TemplateCard,
 } from "@/lib/shared/courses";
-import { normalizeUnits } from "./syllabus";
+import { normalizeUnits, str } from "./syllabus";
 
 type Raw = Record<string, unknown>;
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /** Validates one template JSON (bundled or from a registry). Returns null when unusable. */
 export function parseTemplate(raw: unknown, official: boolean): CourseTemplate | null {

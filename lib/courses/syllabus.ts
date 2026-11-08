@@ -8,7 +8,7 @@ import {
 } from "@/lib/shared/courses";
 
 type Raw = Record<string, unknown>;
-const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+export const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 export const sid = () => randomBytes(4).toString("hex");
 
