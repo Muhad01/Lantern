@@ -1,0 +1,11 @@
+{
+  "$comment": "Discovery feed sources for Home's 'Latest stuff to learn' (spec 04). RSS or Atom. Refreshed every 6 hours.",
+  "refreshHours": 6,
+  "keepDays": 14,
+  "feeds": [
+    { "name": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/top/science.xml" },
+    { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/science" },
+    { "name": "arXiv cs.AI", "url": "https://rss.arxiv.org/rss/cs.AI" },
+    { "name": "Quanta Magazine", "url": "https://www.quantamagazine.org/feed/" }
+  ]
+}
