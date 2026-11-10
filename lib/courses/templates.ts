@@ -26,7 +26,8 @@ export function parseTemplate(raw: unknown, official: boolean): CourseTemplate |
   const o = raw as Raw;
   const id = str(o.id, 80)
     .toLowerCase()
-    .replace(/[^a-z0-9-]/g, "-");
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
   const title = str(o.title, 120);
   const units = normalizeUnits(o.units, { idPrefix: `${id}-` });
   if (!id || !title || !units.length) return null;
