@@ -34,7 +34,8 @@ export async function gradeQuiz(
     switch (q.type) {
       case "mcq":
       case "tf": {
-        const ok = q.type === "tf" ? Boolean(a) === q.answer : Number(a) === q.answer;
+        // The API also accepts strings: "false" must not read as true.
+        const ok = q.type === "tf" ? (a === true || a === "true") === q.answer : Number(a) === q.answer;
         results.set(q.id, {
           questionId: q.id,
           earned: ok ? q.points : 0,
