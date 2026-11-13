@@ -148,16 +148,21 @@ function overlap(answer: string, point: string) {
   return [...p].filter((w) => a.has(w)).length / p.size;
 }
 
-/** Topics scored under 60%: the weak topics of this attempt. */
-export function weakTopicsOf(questions: QuizQuestion[], results: QuestionResult[]): string[] {
-  const by = new Map<string, { earned: number; points: number }>();
+/** Points earned and available per topic. */
+function topicScores(questions: QuizQuestion[], results: QuestionResult[]) {
+  const by = new Map<string, { e: number; p: number }>();
   questions.forEach((q, i) => {
-    const t = by.get(q.topic) ?? { earned: 0, points: 0 };
-    t.earned += results[i].earned;
-    t.points += results[i].points;
+    const t = by.get(q.topic) ?? { e: 0, p: 0 };
+    t.e += results[i].earned;
+    t.p += results[i].points;
     by.set(q.topic, t);
   });
-  return [...by.entries()].filter(([, t]) => t.points && t.earned / t.points < 0.6).map(([topic]) => topic);
+  return by;
+}
+
+/** Topics scored under 60%: the weak topics of this attempt. */
+export function weakTopicsOf(questions: QuizQuestion[], results: QuestionResult[]): string[] {
+  return [...topicScores(questions, results)].filter(([, t]) => t.p && t.e / t.p < 0.6).map(([topic]) => topic);
 }
 
 /**
@@ -168,13 +173,7 @@ export async function updateWeakSpots(user: UserDoc, quiz: MaterialDoc, question
   const c = await collections();
   const weak = weakTopicsOf(questions, results);
   const solid = new Set<string>();
-  const by = new Map<string, { e: number; p: number }>();
-  questions.forEach((q, i) => {
-    const t = by.get(q.topic) ?? { e: 0, p: 0 };
-    t.e += results[i].earned;
-    t.p += results[i].points;
-    by.set(q.topic, t);
-  });
+  const by = topicScores(questions, results);
   for (const [topic, t] of by) if (t.p && t.e / t.p >= 0.8) solid.add(topic);
   const now = new Date();
   // Spec 12 topic_mastery: a running score per topic (half old, half this attempt).
