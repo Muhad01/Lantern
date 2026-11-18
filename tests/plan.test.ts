@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ObjectId } from "mongodb";
-import { addDays, planIcs, planMoves } from "../lib/study/plan";
+import { planIcs, planMoves } from "../lib/study/plan";
+import { addDays } from "../lib/shared/feed";
 import type { MaterialDoc, PlanItemDoc } from "../lib/server/db";
 import type { PlanSettings } from "../lib/shared/study";
 

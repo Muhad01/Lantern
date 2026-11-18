@@ -1,12 +1,9 @@
 import "server-only";
 import { collections, type MaterialDoc, type PlanItemDoc } from "@/lib/server/db";
+import { addDays } from "@/lib/shared/feed";
 import { PLAN_ACTIVITY_LABEL, type PlanItem, type PlanSettings } from "@/lib/shared/study";
 
-const DAY = 86_400_000;
-const parse = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
-const fmt = (t: number) => new Date(t).toISOString().slice(0, 10);
-export const addDays = (d: string, n: number) => fmt(parse(d) + n * DAY);
-const weekday = (d: string) => new Date(parse(d)).getUTCDay();
+const weekday = (d: string) => new Date(`${d}T00:00:00Z`).getUTCDay();
 
 export const planSettings = (m: MaterialDoc) => m.content as unknown as PlanSettings;
 
