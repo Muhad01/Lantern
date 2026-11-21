@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --require ./tests/setup.cjs --test \"tests/**/*.test.ts\"",
     "demo": "tsx --conditions=react-server scripts/seed-demo.ts"
   },

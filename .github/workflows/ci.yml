@@ -27,9 +27,7 @@ jobs:
         run: npm run lint
 
       - name: Type-check
-        run: |
-          npx next typegen
-          npx tsc --noEmit -p .
+        run: npm run typecheck
 
       - name: Test
         run: npm test
