@@ -302,6 +302,8 @@ export interface ToolConfig {
   topics?: string;
 }
 
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
 /** The setup choices as a sentence for the agent. */
 export function describeToolConfig(tool: string, c: ToolConfig | null | undefined): string {
   if (!c) return "";
@@ -323,11 +325,8 @@ export function describeToolConfig(tool: string, c: ToolConfig | null | undefine
   }
   if (tool === "planner") {
     if (c.exams?.length) bits.push(`exams: ${c.exams.map((e) => `${e.name} on ${e.date}`).join("; ")}`);
-    if (c.hoursPerDay) {
-      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      bits.push(`hours per day: ${c.hoursPerDay.map((h, i) => `${days[i]} ${h}h`).join(", ")}`);
-    }
-    if (c.restDays?.length) bits.push(`rest days: ${c.restDays.map((d) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d]).join(", ")}`);
+    if (c.hoursPerDay) bits.push(`hours per day: ${c.hoursPerDay.map((h, i) => `${WEEKDAYS[i]} ${h}h`).join(", ")}`);
+    if (c.restDays?.length) bits.push(`rest days: ${c.restDays.map((d) => WEEKDAYS[d]).join(", ")}`);
     if (c.startDate) bits.push(`start on ${c.startDate}`);
     if (c.topics) bits.push(`topics: ${c.topics}`);
   }
