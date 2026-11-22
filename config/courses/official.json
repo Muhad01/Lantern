@@ -1,0 +1,538 @@
+[
+  {
+    "id": "dsa-foundations",
+    "title": "Data Structures & Algorithms",
+    "description": "Arrays to graphs, with the intuition first and the complexity analysis that interviews and exams ask for.",
+    "category": "Computer Science",
+    "level": "intermediate",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "slate", "motif": "nodes" },
+    "hours": 14,
+    "units": [
+      {
+        "title": "Thinking in complexity",
+        "summary": "How to measure an algorithm before you write it.",
+        "lessons": [
+          { "title": "Big-O, Big-Θ and why constants vanish", "kind": "whiteboard", "minutes": 20, "objectives": ["Read and compare growth rates", "Analyse nested loops"] },
+          { "title": "Amortised analysis with dynamic arrays", "kind": "whiteboard", "minutes": 20, "objectives": ["Explain why append is O(1) amortised"] },
+          { "title": "Complexity drill", "kind": "quiz", "minutes": 15, "objectives": ["Classify code snippets by running time"] }
+        ]
+      },
+      {
+        "title": "Linear structures",
+        "summary": "Lists, stacks, queues and hash tables.",
+        "lessons": [
+          { "title": "Linked lists vs arrays", "kind": "whiteboard", "minutes": 20, "objectives": ["Choose the right structure for an access pattern"] },
+          { "title": "Stacks and queues in practice", "kind": "reading", "minutes": 15, "objectives": ["Use a stack for parsing and a queue for BFS"] },
+          { "title": "Hash tables and collisions", "kind": "whiteboard", "minutes": 25, "objectives": ["Explain chaining and open addressing", "Reason about load factor"] },
+          { "title": "Linear structures check", "kind": "quiz", "minutes": 15, "objectives": ["Apply the right structure to a problem"] }
+        ]
+      },
+      {
+        "title": "Trees and graphs",
+        "summary": "Hierarchies, heaps and traversals.",
+        "lessons": [
+          { "title": "Binary search trees and balance", "kind": "whiteboard", "minutes": 25, "objectives": ["Insert, search and delete in a BST", "Explain why balance matters"] },
+          { "title": "Heaps and priority queues", "kind": "whiteboard", "minutes": 20, "objectives": ["Build a heap in O(n)"] },
+          { "title": "BFS, DFS and shortest paths", "kind": "whiteboard", "minutes": 30, "objectives": ["Trace BFS/DFS", "Run Dijkstra by hand"] },
+          { "title": "Build a route finder", "kind": "project", "minutes": 60, "objectives": ["Implement Dijkstra on a small map"] }
+        ]
+      },
+      {
+        "title": "Algorithm design",
+        "summary": "Divide and conquer, greedy choices and dynamic programming.",
+        "lessons": [
+          { "title": "Divide and conquer: merge sort and quicksort", "kind": "whiteboard", "minutes": 25, "objectives": ["Derive O(n log n) with a recursion tree"] },
+          { "title": "Greedy algorithms and when they fail", "kind": "reading", "minutes": 20, "objectives": ["Prove a greedy choice with an exchange argument"] },
+          { "title": "Dynamic programming patterns", "kind": "whiteboard", "minutes": 30, "objectives": ["Define states and transitions", "Turn recursion into a table"] },
+          { "title": "Algorithm design practice", "kind": "quiz", "minutes": 20, "objectives": ["Pick a strategy for an unseen problem"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linear-algebra",
+    "title": "Linear Algebra",
+    "description": "Vectors, matrices, eigenvalues and projections, seen geometrically before they're computed.",
+    "category": "Math & Statistics",
+    "level": "intermediate",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "slate", "motif": "matrix" },
+    "hours": 12,
+    "units": [
+      {
+        "title": "Vectors and spaces",
+        "summary": "The objects of linear algebra.",
+        "lessons": [
+          { "title": "Vectors, span and linear combinations", "kind": "whiteboard", "minutes": 20, "objectives": ["Describe span geometrically"] },
+          { "title": "Linear independence and bases", "kind": "whiteboard", "minutes": 20, "objectives": ["Test for independence", "Find a basis"] },
+          { "title": "Vectors check", "kind": "quiz", "minutes": 15, "objectives": ["Reason about span and basis"] }
+        ]
+      },
+      {
+        "title": "Matrices as transformations",
+        "summary": "What a matrix does to space.",
+        "lessons": [
+          { "title": "Matrices as linear maps", "kind": "whiteboard", "minutes": 25, "objectives": ["Read columns as images of basis vectors"] },
+          { "title": "Matrix multiplication as composition", "kind": "whiteboard", "minutes": 20, "objectives": ["Explain why AB ≠ BA"] },
+          { "title": "Determinants and inverses", "kind": "reading", "minutes": 20, "objectives": ["Interpret the determinant as area scaling", "Know when an inverse exists"] },
+          { "title": "Solving systems with elimination", "kind": "quiz", "minutes": 20, "objectives": ["Row-reduce to echelon form"] }
+        ]
+      },
+      {
+        "title": "Eigenvalues and projections",
+        "summary": "The ideas that power data science.",
+        "lessons": [
+          { "title": "Eigenvectors and eigenvalues", "kind": "whiteboard", "minutes": 25, "objectives": ["Find eigenpairs of a 2×2 matrix", "Explain what they mean geometrically"] },
+          { "title": "Diagonalisation", "kind": "whiteboard", "minutes": 20, "objectives": ["Diagonalise a matrix and compute powers"] },
+          { "title": "Orthogonality and least squares", "kind": "whiteboard", "minutes": 25, "objectives": ["Project onto a subspace", "Fit a line with least squares"] },
+          { "title": "SVD in one picture", "kind": "reading", "minutes": 20, "objectives": ["Describe SVD as rotate–stretch–rotate"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intro-data-science",
+    "title": "Intro to Data Science",
+    "description": "From a messy CSV to a clear answer: cleaning, exploring, visualising and modelling data.",
+    "category": "AI & Data Science",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "sage", "motif": "bars" },
+    "hours": 10,
+    "units": [
+      {
+        "title": "The data science workflow",
+        "summary": "Questions, data and the loop between them.",
+        "lessons": [
+          { "title": "Asking answerable questions", "kind": "whiteboard", "minutes": 15, "objectives": ["Turn a vague goal into a measurable question"] },
+          { "title": "Tidy data and cleaning", "kind": "reading", "minutes": 20, "objectives": ["Spot missing values, duplicates and wrong types"] },
+          { "title": "Workflow check", "kind": "quiz", "minutes": 10, "objectives": ["Order the steps of an analysis"] }
+        ]
+      },
+      {
+        "title": "Exploring and visualising",
+        "summary": "Seeing the shape of the data.",
+        "lessons": [
+          { "title": "Summary statistics that matter", "kind": "whiteboard", "minutes": 20, "objectives": ["Choose mean vs median", "Read spread and skew"] },
+          { "title": "Choosing the right chart", "kind": "whiteboard", "minutes": 20, "objectives": ["Match a chart to a question"] },
+          { "title": "Explore a public dataset", "kind": "project", "minutes": 60, "objectives": ["Produce three charts that answer one question"] }
+        ]
+      },
+      {
+        "title": "First models",
+        "summary": "Prediction without the hype.",
+        "lessons": [
+          { "title": "Linear regression intuitively", "kind": "whiteboard", "minutes": 25, "objectives": ["Interpret slope and residuals"] },
+          { "title": "Train/test splits and overfitting", "kind": "whiteboard", "minutes": 20, "objectives": ["Explain why we hold out data"] },
+          { "title": "Modelling check", "kind": "quiz", "minutes": 15, "objectives": ["Diagnose an overfit model"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-programming",
+    "title": "Python Programming",
+    "description": "Write real programs: variables to functions, data structures, files and testing.",
+    "category": "Computer Science",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "sand", "motif": "blocks" },
+    "hours": 12,
+    "units": [
+      {
+        "title": "Basics",
+        "summary": "Values, names and decisions.",
+        "lessons": [
+          { "title": "Values, types and variables", "kind": "whiteboard", "minutes": 20, "objectives": ["Predict what simple expressions evaluate to"] },
+          { "title": "Conditions and loops", "kind": "whiteboard", "minutes": 25, "objectives": ["Write if/for/while correctly", "Trace a loop by hand"] },
+          { "title": "Basics check", "kind": "quiz", "minutes": 15, "objectives": ["Read and fix short programs"] }
+        ]
+      },
+      {
+        "title": "Functions and data",
+        "summary": "Organising code and data.",
+        "lessons": [
+          { "title": "Functions, parameters and return values", "kind": "whiteboard", "minutes": 20, "objectives": ["Split a task into functions"] },
+          { "title": "Lists, dicts and sets", "kind": "reading", "minutes": 25, "objectives": ["Pick the right collection"] },
+          { "title": "Build a word counter", "kind": "project", "minutes": 45, "objectives": ["Read a text file and count words with a dict"] }
+        ]
+      },
+      {
+        "title": "Writing solid code",
+        "summary": "Errors, files and tests.",
+        "lessons": [
+          { "title": "Exceptions and debugging", "kind": "whiteboard", "minutes": 20, "objectives": ["Read a traceback", "Handle errors deliberately"] },
+          { "title": "Testing with pytest", "kind": "reading", "minutes": 20, "objectives": ["Write a unit test for a function"] },
+          { "title": "Final practice", "kind": "quiz", "minutes": 20, "objectives": ["Combine everything in short exercises"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "machine-learning",
+    "title": "Machine Learning",
+    "description": "How models learn from data: loss, gradients, classic algorithms and honest evaluation.",
+    "category": "AI & Data Science",
+    "level": "intermediate",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "clay", "motif": "graph" },
+    "hours": 16,
+    "units": [
+      {
+        "title": "Learning as optimisation",
+        "summary": "Loss functions and gradient descent.",
+        "lessons": [
+          { "title": "Loss functions", "kind": "whiteboard", "minutes": 20, "objectives": ["Compare squared error and cross-entropy"] },
+          { "title": "Gradient descent step by step", "kind": "whiteboard", "minutes": 25, "objectives": ["Run gradient descent by hand", "Explain the learning rate"] },
+          { "title": "Optimisation check", "kind": "quiz", "minutes": 15, "objectives": ["Diagnose a diverging training run"] }
+        ]
+      },
+      {
+        "title": "Classic models",
+        "summary": "The workhorses before deep learning.",
+        "lessons": [
+          { "title": "Logistic regression", "kind": "whiteboard", "minutes": 20, "objectives": ["Interpret a decision boundary"] },
+          { "title": "Decision trees and random forests", "kind": "whiteboard", "minutes": 25, "objectives": ["Explain splits and bagging"] },
+          { "title": "k-means clustering", "kind": "reading", "minutes": 20, "objectives": ["Run k-means by hand on a tiny dataset"] }
+        ]
+      },
+      {
+        "title": "Evaluation and generalisation",
+        "summary": "Knowing whether a model really works.",
+        "lessons": [
+          { "title": "Bias, variance and regularisation", "kind": "whiteboard", "minutes": 25, "objectives": ["Read learning curves"] },
+          { "title": "Metrics beyond accuracy", "kind": "whiteboard", "minutes": 20, "objectives": ["Use precision, recall and ROC"] },
+          { "title": "Train a classifier end to end", "kind": "project", "minutes": 75, "objectives": ["Train, tune and evaluate on held-out data"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "databases-sql",
+    "title": "Database Systems & SQL",
+    "description": "Model data, write SQL that answers real questions, and understand what the database does underneath.",
+    "category": "Computer Science",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "sand", "motif": "tree" },
+    "hours": 10,
+    "units": [
+      {
+        "title": "Modelling data",
+        "summary": "Tables, keys and relationships.",
+        "lessons": [
+          { "title": "The relational model", "kind": "whiteboard", "minutes": 20, "objectives": ["Identify keys and relationships"] },
+          { "title": "ER diagrams and normalisation", "kind": "whiteboard", "minutes": 25, "objectives": ["Normalise to 3NF"] },
+          { "title": "Modelling check", "kind": "quiz", "minutes": 15, "objectives": ["Spot redundancy in a schema"] }
+        ]
+      },
+      {
+        "title": "Querying",
+        "summary": "SQL from SELECT to window functions.",
+        "lessons": [
+          { "title": "SELECT, WHERE and ORDER BY", "kind": "reading", "minutes": 20, "objectives": ["Filter and sort rows"] },
+          { "title": "Joins without confusion", "kind": "whiteboard", "minutes": 25, "objectives": ["Choose inner vs left joins"] },
+          { "title": "GROUP BY and aggregates", "kind": "whiteboard", "minutes": 20, "objectives": ["Summarise data per group"] },
+          { "title": "Query practice", "kind": "quiz", "minutes": 20, "objectives": ["Write queries for given questions"] }
+        ]
+      },
+      {
+        "title": "Under the hood",
+        "summary": "Indexes and transactions.",
+        "lessons": [
+          { "title": "Indexes and query plans", "kind": "whiteboard", "minutes": 20, "objectives": ["Explain when an index helps"] },
+          { "title": "Transactions and ACID", "kind": "reading", "minutes": 20, "objectives": ["Describe isolation anomalies"] },
+          { "title": "Design a small app database", "kind": "project", "minutes": 60, "objectives": ["Schema plus ten useful queries"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academic-writing",
+    "title": "Academic Writing",
+    "description": "Clear arguments, well-built paragraphs and honest citations, from thesis to final edit.",
+    "category": "Communication",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "clay", "motif": "quote" },
+    "hours": 6,
+    "units": [
+      {
+        "title": "Arguments",
+        "summary": "Saying something worth defending.",
+        "lessons": [
+          { "title": "Writing a thesis statement", "kind": "whiteboard", "minutes": 15, "objectives": ["Turn a topic into an arguable claim"] },
+          { "title": "Evidence and reasoning", "kind": "reading", "minutes": 20, "objectives": ["Connect evidence to claims explicitly"] }
+        ]
+      },
+      {
+        "title": "Structure and style",
+        "summary": "Paragraphs readers can follow.",
+        "lessons": [
+          { "title": "The anatomy of a paragraph", "kind": "whiteboard", "minutes": 15, "objectives": ["Write topic sentences and transitions"] },
+          { "title": "Concision and clarity", "kind": "reading", "minutes": 15, "objectives": ["Cut wordiness without losing meaning"] },
+          { "title": "Citing sources", "kind": "quiz", "minutes": 15, "objectives": ["Recognise plagiarism and cite correctly"] },
+          { "title": "Revise a short essay", "kind": "project", "minutes": 45, "objectives": ["Apply the checklist to your own draft"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "public-speaking",
+    "title": "Public Speaking",
+    "description": "Structure a talk, design slides that help, and handle nerves and questions.",
+    "category": "Communication",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "sand", "motif": "wave" },
+    "hours": 5,
+    "units": [
+      {
+        "title": "Planning a talk",
+        "summary": "Know your one message.",
+        "lessons": [
+          { "title": "Audience and one core message", "kind": "whiteboard", "minutes": 15, "objectives": ["Write a one-sentence takeaway"] },
+          { "title": "Structures that work", "kind": "reading", "minutes": 15, "objectives": ["Use problem–solution and story arcs"] }
+        ]
+      },
+      {
+        "title": "Delivery",
+        "summary": "Voice, slides and nerves.",
+        "lessons": [
+          { "title": "Slides that support you", "kind": "whiteboard", "minutes": 15, "objectives": ["Cut text and design for one idea per slide"] },
+          { "title": "Managing nerves and Q&A", "kind": "reading", "minutes": 15, "objectives": ["Prepare for hard questions"] },
+          { "title": "Deliver a 3-minute talk", "kind": "project", "minutes": 40, "objectives": ["Record, review and improve a short talk"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cognitive-psychology",
+    "title": "Cognitive Psychology",
+    "description": "Attention, memory, language and decisions, with the classic experiments behind them.",
+    "category": "Psychology",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "sage", "motif": "spark" },
+    "hours": 8,
+    "units": [
+      {
+        "title": "Perception and attention",
+        "summary": "What gets in.",
+        "lessons": [
+          { "title": "Selective attention", "kind": "whiteboard", "minutes": 20, "objectives": ["Describe early vs late selection"] },
+          { "title": "Perception as inference", "kind": "reading", "minutes": 20, "objectives": ["Explain top-down processing"] }
+        ]
+      },
+      {
+        "title": "Memory",
+        "summary": "How we keep and lose information.",
+        "lessons": [
+          { "title": "Working memory", "kind": "whiteboard", "minutes": 20, "objectives": ["Describe Baddeley's model"] },
+          { "title": "Encoding, retrieval and forgetting", "kind": "whiteboard", "minutes": 20, "objectives": ["Apply the testing effect"] },
+          { "title": "Memory check", "kind": "quiz", "minutes": 15, "objectives": ["Link experiments to findings"] }
+        ]
+      },
+      {
+        "title": "Thinking and deciding",
+        "summary": "Heuristics and biases.",
+        "lessons": [
+          { "title": "Heuristics and biases", "kind": "whiteboard", "minutes": 20, "objectives": ["Recognise anchoring and availability"] },
+          { "title": "Design a mini experiment", "kind": "project", "minutes": 45, "objectives": ["Write a hypothesis, method and predicted result"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ethics",
+    "title": "Ethics",
+    "description": "The big moral theories and how to use them on hard, real cases.",
+    "category": "Philosophy",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "slate", "motif": "scale" },
+    "hours": 6,
+    "units": [
+      {
+        "title": "Theories",
+        "summary": "Three ways to answer 'what should I do?'.",
+        "lessons": [
+          { "title": "Consequentialism", "kind": "whiteboard", "minutes": 20, "objectives": ["Apply utilitarian reasoning and its objections"] },
+          { "title": "Deontology", "kind": "whiteboard", "minutes": 20, "objectives": ["Use the categorical imperative"] },
+          { "title": "Virtue ethics", "kind": "reading", "minutes": 15, "objectives": ["Explain character-based ethics"] }
+        ]
+      },
+      {
+        "title": "Applying ethics",
+        "summary": "Cases where theories disagree.",
+        "lessons": [
+          { "title": "Case studies in tech ethics", "kind": "reading", "minutes": 20, "objectives": ["Analyse a case with two theories"] },
+          { "title": "Theories check", "kind": "quiz", "minutes": 15, "objectives": ["Match arguments to theories"] },
+          { "title": "Write a position paper", "kind": "project", "minutes": 45, "objectives": ["Defend a view and answer an objection"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calculus",
+    "title": "Calculus",
+    "description": "Limits, derivatives and integrals, built on pictures of change and accumulation.",
+    "category": "Math & Statistics",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "clay", "motif": "wave" },
+    "hours": 14,
+    "units": [
+      {
+        "title": "Limits and continuity",
+        "summary": "What 'approaching' means.",
+        "lessons": [
+          { "title": "Limits intuitively", "kind": "whiteboard", "minutes": 20, "objectives": ["Estimate limits from graphs and tables"] },
+          { "title": "Continuity", "kind": "reading", "minutes": 15, "objectives": ["Classify discontinuities"] }
+        ]
+      },
+      {
+        "title": "Derivatives",
+        "summary": "Rates of change.",
+        "lessons": [
+          { "title": "The derivative as a slope", "kind": "whiteboard", "minutes": 20, "objectives": ["Compute a derivative from the definition"] },
+          { "title": "Rules: product, quotient, chain", "kind": "whiteboard", "minutes": 25, "objectives": ["Differentiate composite functions"] },
+          { "title": "Optimisation problems", "kind": "whiteboard", "minutes": 25, "objectives": ["Find and justify extrema"] },
+          { "title": "Derivatives practice", "kind": "quiz", "minutes": 20, "objectives": ["Differentiate fluently"] }
+        ]
+      },
+      {
+        "title": "Integrals",
+        "summary": "Accumulation.",
+        "lessons": [
+          { "title": "Area and Riemann sums", "kind": "whiteboard", "minutes": 20, "objectives": ["Approximate area with rectangles"] },
+          { "title": "The Fundamental Theorem", "kind": "whiteboard", "minutes": 25, "objectives": ["Connect derivatives and integrals"] },
+          { "title": "Substitution", "kind": "reading", "minutes": 20, "objectives": ["Integrate by substitution"] },
+          { "title": "Integrals practice", "kind": "quiz", "minutes": 20, "objectives": ["Evaluate definite integrals"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "statistics",
+    "title": "Statistics",
+    "description": "Distributions, estimation and hypothesis tests, with the questions examiners love.",
+    "category": "Exam Prep",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "sage", "motif": "graph" },
+    "hours": 12,
+    "units": [
+      {
+        "title": "Probability",
+        "summary": "The language of uncertainty.",
+        "lessons": [
+          { "title": "Probability rules and Bayes", "kind": "whiteboard", "minutes": 25, "objectives": ["Apply conditional probability and Bayes' rule"] },
+          { "title": "Random variables and distributions", "kind": "whiteboard", "minutes": 25, "objectives": ["Use binomial and normal distributions"] },
+          { "title": "Probability check", "kind": "quiz", "minutes": 15, "objectives": ["Solve exam-style probability questions"] }
+        ]
+      },
+      {
+        "title": "Inference",
+        "summary": "From samples to populations.",
+        "lessons": [
+          { "title": "Sampling distributions and the CLT", "kind": "whiteboard", "minutes": 25, "objectives": ["Explain the central limit theorem"] },
+          { "title": "Confidence intervals", "kind": "whiteboard", "minutes": 20, "objectives": ["Build and interpret a CI"] },
+          { "title": "Hypothesis tests and p-values", "kind": "whiteboard", "minutes": 25, "objectives": ["Run a t-test", "Interpret p-values correctly"] },
+          { "title": "Inference exam practice", "kind": "quiz", "minutes": 25, "objectives": ["Choose and run the right test"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-physics",
+    "title": "General Physics",
+    "description": "Motion, forces, energy and waves, with worked problems at every step.",
+    "category": "Science",
+    "level": "beginner",
+    "publisher": "Lantern",
+    "verified": true,
+    "cover": { "color": "slate", "motif": "atom" },
+    "hours": 14,
+    "units": [
+      {
+        "title": "Mechanics",
+        "summary": "How things move and why.",
+        "lessons": [
+          { "title": "Kinematics in one and two dimensions", "kind": "whiteboard", "minutes": 25, "objectives": ["Solve projectile problems"] },
+          { "title": "Newton's laws and free-body diagrams", "kind": "whiteboard", "minutes": 25, "objectives": ["Draw FBDs and write F = ma"] },
+          { "title": "Mechanics practice", "kind": "quiz", "minutes": 20, "objectives": ["Solve multi-step force problems"] }
+        ]
+      },
+      {
+        "title": "Energy and momentum",
+        "summary": "Conservation laws.",
+        "lessons": [
+          { "title": "Work and energy", "kind": "whiteboard", "minutes": 20, "objectives": ["Apply energy conservation"] },
+          { "title": "Momentum and collisions", "kind": "whiteboard", "minutes": 20, "objectives": ["Analyse elastic and inelastic collisions"] }
+        ]
+      },
+      {
+        "title": "Waves",
+        "summary": "Oscillations and waves.",
+        "lessons": [
+          { "title": "Simple harmonic motion", "kind": "whiteboard", "minutes": 20, "objectives": ["Relate period to mass and spring constant"] },
+          { "title": "Wave properties and interference", "kind": "reading", "minutes": 20, "objectives": ["Explain superposition"] },
+          { "title": "Waves practice", "kind": "quiz", "minutes": 15, "objectives": ["Solve wave equation problems"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "generative-ai-llms",
+    "title": "Generative AI & LLMs",
+    "description": "How large language models work, how to prompt and evaluate them, and where they fail.",
+    "category": "AI & Data Science",
+    "level": "intermediate",
+    "publisher": "Lantern",
+    "verified": true,
+    "featured": true,
+    "cover": { "color": "clay", "motif": "spark" },
+    "hours": 8,
+    "units": [
+      {
+        "title": "How LLMs work",
+        "summary": "From tokens to transformers.",
+        "lessons": [
+          { "title": "Tokens and next-token prediction", "kind": "whiteboard", "minutes": 20, "objectives": ["Explain sampling and temperature"] },
+          { "title": "Attention and transformers", "kind": "whiteboard", "minutes": 25, "objectives": ["Describe self-attention in plain words"] },
+          { "title": "Pre-training and fine-tuning", "kind": "reading", "minutes": 20, "objectives": ["Contrast pre-training, SFT and RLHF"] }
+        ]
+      },
+      {
+        "title": "Using LLMs well",
+        "summary": "Prompting, retrieval and evaluation.",
+        "lessons": [
+          { "title": "Prompting patterns", "kind": "whiteboard", "minutes": 20, "objectives": ["Write clear, structured prompts"] },
+          { "title": "Retrieval-augmented generation", "kind": "whiteboard", "minutes": 25, "objectives": ["Explain embeddings and retrieval"] },
+          { "title": "Hallucinations and evaluation", "kind": "quiz", "minutes": 15, "objectives": ["Design a simple evaluation"] },
+          { "title": "Build a study helper with an LLM API", "kind": "project", "minutes": 60, "objectives": ["Answer questions about your notes with citations"] }
+        ]
+      }
+    ]
+  }
+]
