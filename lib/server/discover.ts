@@ -15,12 +15,14 @@ const text = (v: unknown): string =>
       : "";
 const arr = <T>(v: T | T[] | undefined): T[] => (Array.isArray(v) ? v : v ? [v] : []);
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+/** A numeric entity's character; out-of-range code points are dropped instead of throwing. */
+const codePoint = (n: number) => (n <= 0x10ffff ? String.fromCodePoint(n) : "");
 /** Strips tags and decodes HTML entities (feeds often double-encode titles, e.g. "&#039;"). */
 const clean = (s: string) =>
   s
     .replace(/<[^>]+>/g, "")
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => codePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => codePoint(Number(d)))
     .replace(/&([a-z]+);/gi, (m, n) => NAMED[n.toLowerCase()] ?? m)
     .replace(/\s+/g, " ")
     .trim();
