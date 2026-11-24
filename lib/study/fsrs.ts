@@ -36,7 +36,7 @@ export function previewIntervals(raw: Record<string, unknown>, now = new Date())
   return out;
 }
 
-function humanInterval(ms: number) {
+export function humanInterval(ms: number) {
   const m = Math.max(1, Math.round(ms / 60_000));
   if (m < 60) return `${m}m`;
   const h = Math.round(m / 60);
@@ -44,7 +44,8 @@ function humanInterval(ms: number) {
   const d = Math.round(h / 24);
   if (d < 31) return `${d}d`;
   const mo = Math.round(d / 30);
-  return mo < 12 ? `${mo}mo` : `${(d / 365).toFixed(1)}y`;
+  // 345–364 days round to 12 months: show a full year, not "0.9y".
+  return mo < 12 ? `${mo}mo` : `${Math.max(1, d / 365).toFixed(1)}y`;
 }
 
 export function toFlashcard(d: FlashcardDoc): Flashcard {
