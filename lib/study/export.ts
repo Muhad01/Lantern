@@ -17,6 +17,8 @@ export type ExportFormat = "md" | "csv" | "anki" | "ics";
 type Out = { body: string; type: string; ext: string };
 
 const csvCell = (v: string) => (/[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+/** A Markdown table cell: a pipe or line break would split the row. */
+const mdCell = (v: unknown) => String(v ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 const cites = (cs: Citation[] | undefined) =>
   cs?.length ? ` *(${cs.map((c) => `${c.fileName} · p.${c.page}`).join("; ")})*` : "";
 
@@ -75,7 +77,8 @@ export async function exportMaterial(user: UserDoc, doc: MaterialDoc, format: Ex
           if (it.kind === "formula") out.push(`$$${it.latex}$$${it.text ? `\n${it.text}` : ""}${cites(it.citations)}`, "");
           else if (it.kind === "table" && it.rows?.length) {
             const [head, ...rest] = it.rows;
-            out.push(`| ${head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, ...rest.map((r) => `| ${r.join(" | ")} |`), "");
+            const row = (r: string[]) => `| ${r.map(mdCell).join(" | ")} |`;
+            out.push(row(head), `| ${head.map(() => "---").join(" | ")} |`, ...rest.map(row), "");
           } else if (it.kind === "diagram") out.push("```mermaid", it.mermaid ?? "", "```", "");
           else out.push(`- ${it.term ? `**${it.term}** ` : ""}${it.text ?? ""}${cites(it.citations)}`);
         }
@@ -107,7 +110,7 @@ export async function exportMaterial(user: UserDoc, doc: MaterialDoc, format: Ex
       const items = await c.planItems.find({ planId: doc._id }).sort({ date: 1, position: 1 }).toArray();
       out.push("| Date | Topic | Activity | Minutes | Done |", "| --- | --- | --- | --- | --- |");
       for (const i of items)
-        out.push(`| ${i.date} | ${i.topic} | ${PLAN_ACTIVITY_LABEL[i.activity]} | ${i.minutes} | ${i.status === "done" ? "✓" : ""} |`);
+        out.push(`| ${i.date} | ${mdCell(i.topic)} | ${PLAN_ACTIVITY_LABEL[i.activity]} | ${i.minutes} | ${i.status === "done" ? "✓" : ""} |`);
       break;
     }
     case "gap_report": {
