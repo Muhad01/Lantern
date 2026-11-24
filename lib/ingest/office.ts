@@ -2,13 +2,17 @@ import "server-only";
 import { strFromU8, unzipSync } from "fflate";
 import { IngestError } from "./pdf";
 
+/** A numeric entity's character; out-of-range code points are dropped instead of throwing. */
+const codePoint = (n: number) => (n <= 0x10ffff ? String.fromCodePoint(n) : "");
+
 const decode = (s: string) =>
   s
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => codePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => codePoint(Number(d)))
     .replace(/&amp;/g, "&");
 
 /** Paragraph text from DrawingML: <a:p> paragraphs of <a:t> runs. */
