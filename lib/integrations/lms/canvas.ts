@@ -24,8 +24,9 @@ export function normaliseCanvasUrl(raw: string): string {
   return url.origin;
 }
 
-async function call<T>(c: LmsConnection, path: string): Promise<T> {
-  const res = await fetch(`${c.baseUrl}${path}`, {
+/** One authenticated Canvas API request, with friendly errors. */
+async function request(c: LmsConnection, url: string): Promise<Response> {
+  const res = await fetch(url, {
     headers: { Authorization: `Bearer ${c.token}`, Accept: "application/json" },
     signal: AbortSignal.timeout(20_000),
     cache: "no-store",
@@ -35,7 +36,11 @@ async function call<T>(c: LmsConnection, path: string): Promise<T> {
   if (res.status === 403)
     throw new LmsError("Canvas didn't allow access to that (your teacher may have hidden it).", 403);
   if (!res.ok) throw new LmsError(`Canvas returned an error (${res.status}).`, 502);
-  return (await res.json()) as T;
+  return res;
+}
+
+async function call<T>(c: LmsConnection, path: string): Promise<T> {
+  return (await (await request(c, `${c.baseUrl}${path}`)).json()) as T;
 }
 
 /** Follows Canvas pagination (Link: rel="next"), up to `max` items. */
@@ -43,14 +48,7 @@ async function paged<T>(c: LmsConnection, path: string, max = 500): Promise<T[]>
   const out: T[] = [];
   let next: string | null = `${c.baseUrl}${path}${path.includes("?") ? "&" : "?"}per_page=100`;
   while (next && out.length < max) {
-    const res: Response = await fetch(next, {
-      headers: { Authorization: `Bearer ${c.token}`, Accept: "application/json" },
-      signal: AbortSignal.timeout(20_000),
-      cache: "no-store",
-    });
-    if (res.status === 401)
-      throw new LmsError("Canvas rejected the access token. Generate a new one and reconnect.", 401);
-    if (!res.ok) throw new LmsError(`Canvas returned an error (${res.status}).`, 502);
+    const res = await request(c, next);
     out.push(...((await res.json()) as T[]));
     const link = res.headers.get("link") ?? "";
     next = /<([^>]+)>;\s*rel="next"/.exec(link)?.[1] ?? null;
