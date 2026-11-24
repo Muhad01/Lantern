@@ -1,0 +1,12 @@
+{
+  "_comment": "Learning Feed ranking (spec 12): score = w1*urgency + w2*weakness + w3*plan_adherence + w4*recency_decay + w5*user_pinned + base[kind]. Ranking is deterministic.",
+  "weights": { "urgency": 3, "weakness": 2, "planAdherence": 1.5, "recencyDecay": 1, "userPinned": 2 },
+  "base": { "deadline": 0.4, "flashcards": 0.8, "weak": 0.4, "plan": 1, "course": 0.5, "inactivity": 0.3, "manual": 0.5 },
+  "urgencyHorizonDays": 14,
+  "deadlineWindowDays": 21,
+  "inactivityDays": 5,
+  "maxTasks": 12,
+  "prepareTopTasks": 2,
+  "canvasSyncHours": 6,
+  "buildHour": 5
+}
