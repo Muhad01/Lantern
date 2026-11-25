@@ -1,0 +1,132 @@
+/* Spec 12: Learning Feed, deadline review, proactive settings */
+
+.feed { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.feed__main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.feed__rail { flex: 1 1 280px; max-width: 320px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 900px) { .feed__rail { max-width: none; } }
+
+.feed__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.feed-brief { display: flex; gap: 14px; align-items: center; background: var(--accent-soft); border-radius: var(--radius-md); padding: 16px 18px; }
+.feed-note { padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface-muted); font-size: 14px; }
+.feed-review { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 12px 16px; border-radius: var(--radius-md); border: 1px dashed var(--accent); background: var(--surface); color: var(--ink); text-decoration: none; }
+.feed-review:hover { background: var(--accent-soft); }
+.feed-empty { display: flex; flex-direction: column; gap: 14px; }
+.feed-sec { display: flex; flex-direction: column; gap: 10px; }
+.feed-skel { display: flex; flex-direction: column; gap: 12px; }
+
+.feed-task { flex-wrap: wrap; }
+.feed-task__tile { background: var(--surface-muted); color: var(--ink); }
+.ln-task--featured .feed-task__tile { background: var(--surface); color: var(--primary); }
+.feed-task.is-done .ln-task__title { text-decoration: line-through; color: var(--ink-3); }
+.feed-snooze { position: relative; display: inline-flex; }
+.feed-snooze__menu { position: absolute; right: 0; top: 36px; z-index: 5; display: flex; flex-direction: column; min-width: 140px; padding: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop); }
+.feed-snooze__menu button { border: 0; background: transparent; color: var(--ink); text-align: left; font: 500 13px/18px var(--font-sans); padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.feed-snooze__menu button:hover { background: var(--surface-muted); }
+
+.feed-add { display: flex; gap: 8px; }
+.feed-later summary { cursor: pointer; font-size: 13px; padding: 4px 0; }
+.feed-later .feed-sec { margin-top: 10px; }
+
+.feed-timeline { display: flex; flex-direction: column; border-left: 2px solid var(--border); margin-left: 5px; padding-left: 14px; }
+.feed-timeline__item { position: relative; padding: 6px 0; font-size: 13px; }
+.feed-timeline__item .ln-dot { position: absolute; left: -20px; top: 12px; }
+.feed-timeline__item .ln-muted { font-size: 12px; }
+
+.feed-weak { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; }
+.feed-weak__row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+a.feed-weak:hover .feed-weak__row span:first-child { text-decoration: underline; }
+
+.feed-week { display: flex; justify-content: space-between; }
+.feed-week__day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.feed-week__dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-muted); color: var(--ink-2); font-size: 11px; }
+.feed-week__dot.is-studied { background: var(--primary); color: var(--on-primary); }
+.feed-week__day.is-today { color: var(--ink); font-weight: 600; }
+.feed-week__day.is-today .feed-week__dot { outline: 2px solid var(--accent); outline-offset: 1px; }
+.feed-week__marks { display: flex; gap: 3px; height: 6px; }
+.feed-week__marks i, .feed-week__legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); display: inline-block; }
+.feed-week__marks i.is-deadline, .feed-week__legend i.is-deadline { background: var(--danger); }
+.feed-week__legend { font-size: 11px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.feed-week__legend i.is-studied { background: var(--primary); }
+
+/* Deadline review table */
+.feed-review-page { display: flex; flex-direction: column; gap: 12px; max-width: 1080px; }
+.dl-actions, .dl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-tools { justify-content: space-between; }
+.dl-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.dl-table td { padding: 8px 10px; }
+.dl-table td:nth-child(2) { min-width: 220px; }
+.dl-table tr.is-uncertain td { background: var(--accent-soft); }
+.dl-table tr.is-uncertain td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.dl-when { display: inline-flex; gap: 6px; align-items: center; }
+.dl-amber-key { background: var(--accent-soft); color: var(--accent-ink); padding: 0 6px; border-radius: 4px; font-weight: 500; }
+.dl-scan { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; }
+.dl-add { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.dl-upcoming ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
+.dl-upcoming li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+
+.ln-input.ln-input--sm { height: 32px; width: auto; padding: 0 8px; font-size: 13px; }
+.dl-table .ln-input--sm { width: 100%; min-width: 120px; }
+
+/* Settings › Notifications & proactivity */
+.set-explainer { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 8px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+
+/* Spec 13: Settings › Memory */
+.mem-persona { display: flex; flex-direction: column; gap: 16px; }
+.mem-list { display: flex; flex-direction: column; gap: 6px; }
+.mem-list__label { font-size: 13px; font-weight: 600; }
+.mem-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mem-chip { height: 28px; cursor: default; }
+.mem-chip button { border: 0; background: transparent; color: var(--ink-2); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 0 0 2px; }
+.mem-level { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.mem-level > span:first-child { min-width: 140px; font-weight: 500; }
+.mem-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mem-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.mem-item:last-child { border-bottom: 0; }
+.mem-item__text { flex: 1; min-width: 0; }
+.mem-item__acts { display: flex; gap: 2px; flex: none; }
+
+/* Spec 13: History */
+.hist { display: flex; flex-direction: column; gap: 14px; max-width: 960px; }
+.hist-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.hist-range { display: inline-flex; gap: 6px; align-items: center; margin-left: auto; font-size: 13px; }
+.hist-bulk { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.hist-group { display: flex; flex-direction: column; gap: 2px; }
+.hist-group .ln-label { margin: 8px 0 4px; }
+.hist-skel { display: flex; flex-direction: column; gap: 4px; }
+.hist-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); flex-wrap: wrap; }
+.hist-row:hover, .hist-row.is-selected { background: var(--surface-muted); }
+.hist-row__tile { width: 36px; height: 36px; background: var(--surface-muted); color: var(--ink); }
+.hist-row:hover .hist-row__tile { background: var(--surface); }
+.hist-row__body { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; }
+.hist-row__title { font-weight: 600; color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist-row__title:hover { text-decoration: underline; }
+.hist-row__preview { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist-row__file { height: 24px; font-size: 12px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.hist-row__more, .hist-row__date { font-size: 12px; }
+.hist-row__date { width: 64px; text-align: right; }
+.hist-menu { position: relative; }
+.hist-menu__list { position: absolute; right: 0; top: 36px; z-index: 10; min-width: 160px; display: flex; flex-direction: column; padding: 4px; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop); }
+.hist-menu__list > * { border: 0; background: transparent; color: var(--ink); text-align: left; font: 500 13px/18px var(--font-sans); padding: 8px 10px; border-radius: 6px; cursor: pointer; text-decoration: none; }
+.hist-menu__list > *:hover { background: var(--surface-muted); }
+.hist-menu__list .is-danger { color: var(--danger); }
+
+/* Spec 14: explainer video card and shared video page */
+.vid-card { display: flex; flex-direction: column; gap: 10px; }
+.vid-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vid-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.vid-stage { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); }
+.vid-stage.is-done { color: var(--success); }
+.vid-stage.is-now { color: var(--ink); font-weight: 600; }
+.vid-stage:not(:last-child)::after { content: "→"; color: var(--ink-3); margin-left: 8px; font-weight: 400; }
+.vid-pulse { animation: vid-pulse 1.2s ease-in-out infinite; }
+@keyframes vid-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .vid-pulse { animation: none; } }
+.vid-note { font-size: 13px; }
+.vid-failed { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 14px; color: var(--danger); }
+.vid-player { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-sm); background: #000; }
+.vid-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vid-inline { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; }
+.vid-share { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Spec 15 §1b: Urdu/Arabic paragraphs read right-to-left, each decided by its own text. */
+.md :is(p, li, h1, h2, h3, h4, blockquote, td, th) { unicode-bidi: plaintext; text-align: start; }
