@@ -1,0 +1,23 @@
+# Run with: VIDEO_JOBS_DIR=/absolute/path/to/jobs docker compose up -d --build
+# Set the same VIDEO_JOBS_DIR in the app's .env. Both must be on the same machine.
+services:
+  video-worker:
+    build: .
+    restart: unless-stopped
+    # The sandbox (spec 14): LLM-written code runs here, so:
+    network_mode: none # no network at all; the app talks to it through the jobs folder
+    read_only: true # read-only filesystem…
+    tmpfs:
+      - /tmp:size=2g,mode=1777 # …except /tmp
+    user: "${WORKER_UID:-1000}:${WORKER_GID:-1000}" # non-root
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    cpus: ${WORKER_CPUS:-4}
+    mem_limit: ${WORKER_MEMORY:-4g}
+    environment:
+      WORKERS: ${WORKERS:-2}
+      MAX_SCENE_SECONDS: ${MAX_SCENE_SECONDS:-180}
+    volumes:
+      # The only host path the worker can see.
+      - ${VIDEO_JOBS_DIR:-./jobs}:/jobs
