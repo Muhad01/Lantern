@@ -19,7 +19,7 @@ Fill in `web/.env.local`:
 
 Optional: `AUTH_DISABLED=true` for single-user self-hosting (no sign-in). Provider keys in `.env` (`GEMINI_API_KEY`, …) make onboarding skip "Connect your AI".
 
-**Tests**: `npm test` runs the unit and integration tests in `tests/` (Node's test runner through tsx; no database needed). The ffmpeg test is skipped when `ffmpeg-static` isn't installed.
+**Checks**: `npm test` runs the unit and integration tests in `tests/` (Node's test runner through tsx; no database or network needed). They cover parsing, grading, scheduling, exports, auth helpers and the Canvas client. The ffmpeg test is skipped when `ffmpeg-static` isn't installed. `npm run typecheck` and `npm run lint` run the other CI checks.
 
 ## Spec 01 flow
 
