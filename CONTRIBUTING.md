@@ -7,7 +7,7 @@ SDK and on-device voice models. The README covers setup; this file covers the wo
 
 ```bash
 npm run lint
-npx next typegen && npx tsc --noEmit -p .
+npm run typecheck   # next typegen + tsc --noEmit
 npm test
 npm run build
 ```
@@ -32,6 +32,16 @@ CI runs the same four checks on every push and pull request.
 
 Tests use Node's built-in runner through tsx (`tests/*.test.ts`). `tests/setup.cjs` stubs
 `server-only` so server modules can be imported. Add a test next to any pure helper you change.
+When fixing a bug, add a test that fails without the fix first.
+
+Run one file while you work:
+
+```bash
+npx tsx --require ./tests/setup.cjs --test tests/quiz.test.ts
+```
+
+Code that calls Canvas or another HTTP API can be tested by replacing `globalThis.fetch` for the
+test (see `tests/canvas.test.ts`); restore it afterwards.
 
 ## Commit messages
 
