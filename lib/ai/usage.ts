@@ -16,10 +16,13 @@ export type UsageInput = {
   freeTier?: boolean;
 };
 
+/** A non-negative count; NaN or a missing value from a provider counts as 0 (NaN would break the spend sum). */
+const count = (n: number | undefined) => (Number.isFinite(n) ? Math.max(0, n!) : 0);
+
 /** Logs one LLM/TTS/STT call (spec 03 `usage_events`). Never throws: metering must not break a lesson. */
 export async function recordUsage(u: UsageInput) {
-  const inputTokens = Math.max(0, Math.round(u.inputTokens ?? 0));
-  const outputTokens = Math.max(0, Math.round(u.outputTokens ?? 0));
+  const inputTokens = Math.round(count(u.inputTokens));
+  const outputTokens = Math.round(count(u.outputTokens));
   try {
     const { usage } = await collections();
     await usage.insertOne({
@@ -32,7 +35,7 @@ export async function recordUsage(u: UsageInput) {
       activityId: u.activityId ?? null,
       inputTokens,
       outputTokens,
-      audioSeconds: Math.max(0, u.audioSeconds ?? 0),
+      audioSeconds: count(u.audioSeconds),
       estCostUsd: estimateCost(u.provider, u.model, inputTokens, outputTokens, u.freeTier),
       createdAt: new Date(),
     });
