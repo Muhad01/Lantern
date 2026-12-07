@@ -64,7 +64,14 @@ function MemoryRow({ item, onSaved, onDeleted }: { item: MemoryItem; onSaved: (m
   return (
     <li className="mem-item">
       {editing ? (
-        <input className="ln-input" value={text} maxLength={300} autoFocus aria-label="Memory" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void save()} />
+        <input className="ln-input" value={text} maxLength={300} autoFocus aria-label="Memory" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => {
+            if (e.key === "Enter" && text.trim()) void save();
+            if (e.key === "Escape") {
+              setEditing(false);
+              setText(item.content);
+            }
+          }}
+        />
       ) : (
         <span className="mem-item__text">
           {item.content}
