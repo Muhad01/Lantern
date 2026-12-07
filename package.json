@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx --require ./tests/setup.cjs --test \"tests/**/*.test.ts\"",
     "demo": "tsx --conditions=react-server scripts/seed-demo.ts"
   },
   "dependencies": {
