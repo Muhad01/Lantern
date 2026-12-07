@@ -42,9 +42,11 @@ const STOP = new Set(["exam", "quiz", "test", "final", "midterm", "assignment", 
 export function related(a: string, b: string): boolean {
   const wb = words(b);
   for (const w of words(a)) if (!STOP.has(w) && wb.has(w)) return true;
-  // Short course codes like "HCI" or "CS101".
-  const codes = (s: string) => new Set(s.match(/\b[A-Z]{2,5}\s?\d{0,4}\b/g)?.map((c) => c.replace(/\s/g, "")) ?? []);
+  // Short course codes like "HCI" or "CS101". A bare "HCI" also matches "HCI 101".
+  const codes = (s: string) => s.match(/\b[A-Z]{2,5}\s?\d{0,4}\b/g)?.map((c) => c.replace(/\s/g, "")) ?? [];
+  const letters = (c: string) => c.replace(/\d+$/, "");
   const cb = codes(b);
-  for (const c of codes(a)) if (cb.has(c)) return true;
-  return false;
+  return codes(a).some((c) =>
+    cb.some((d) => c === d || ((!/\d/.test(c) || !/\d/.test(d)) && letters(c) === letters(d))),
+  );
 }
