@@ -1,4 +1,5 @@
 import "server-only";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash } from "node:crypto";
 
 /**
@@ -28,3 +29,19 @@ export async function gate(provider: string, apiKey: string, plan: string | null
   next.set(id, at + gap);
   if (at > now) await new Promise((r) => setTimeout(r, at - now));
 }
+
+// ---------- "Busy, retrying…" notice ----------
+
+const rateListener = new AsyncLocalStorage<() => void>();
+
+/** Calls `notify` whenever a provider answers 429 during the rest of this request. */
+export function onRateLimited(notify: () => void) {
+  rateListener.enterWith(notify);
+}
+
+/** fetch for provider clients: reports 429s to the current request's listener (the SDK still retries). */
+export const rateAwareFetch: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  if (res.status === 429) rateListener.getStore()?.();
+  return res;
+};

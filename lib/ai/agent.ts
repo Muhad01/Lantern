@@ -13,11 +13,12 @@ import { TOOL_LABEL, type ToolId } from "@/lib/shared/composer";
 import { messageText, type SourcesPart, type StepPart } from "@/lib/shared/chat";
 import { getModel, NoProviderError, type Mode } from "./router";
 import { toProviderError } from "./generate";
-import { gate, retriesFor } from "./queue";
+import { gate, onRateLimited, retriesFor } from "./queue";
 import { recordUsage } from "./usage";
 import { loadSkills, skillIndex } from "./skills";
 import { teachingStyleInstructions } from "./prompts";
 import { describeToolConfig, type ToolConfig } from "@/lib/shared/study";
+import { providerInfo } from "@/lib/shared/providers";
 import { addMemory, getPersona, recallMemories } from "@/lib/memory";
 import { workerAvailable } from "@/lib/video/worker";
 import { runVideo } from "@/lib/video/pipeline";
@@ -659,6 +660,14 @@ export async function runAgent(opts: {
 
   // ---------- Stream ----------
   let askPending = false;
+  // Spec 15: while the SDK backs off on a 429, say so under the running step.
+  const busy = `${providerInfo(model.provider)?.name ?? model.provider}${creds?.plan === "free" ? " free tier" : ""} is busy, retrying…`;
+  onRateLimited(() => {
+    const step = thinking ?? lastStep();
+    if (step?.status !== "running" || step.subline === busy) return;
+    step.subline = busy;
+    live.changed(true);
+  });
   try {
     const result = streamText({
       model: model.model,
