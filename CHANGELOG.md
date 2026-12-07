@@ -2,6 +2,12 @@
 
 All notable changes to Lantern. Newest first. The sidebar's "What's new" modal is rendered from this file.
 
+## [0.15.2] - 2026-12-07
+
+- The Learning Feed now links an exam to your weak topics when only one of them has the course number ("HCI midterm" and "HCI 101: gulfs").
+- History's ⋯ menu works from the keyboard: arrow keys to move, Escape to close.
+- In Settings › Memory, Escape cancels editing a fact.
+
 ## [0.15.1] - 2026-12-07
 
 - When a provider is rate-limiting you, the step in chat now says "Mistral free tier is busy, retrying…" while Lumi waits, instead of looking stuck.
