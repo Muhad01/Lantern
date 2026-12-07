@@ -92,8 +92,29 @@ function Row({
   useEffect(() => {
     if (!menu) return;
     const close = (e: MouseEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false);
+    // Keyboard: focus the first item on open, Escape closes and returns focus to the ⋯ button,
+    // arrow keys move between items.
+    const items = () => [...(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    items()[0]?.focus();
+    const keys = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        menuRef.current?.querySelector<HTMLElement>("button")?.focus();
+        return;
+      }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const list = items();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length]?.focus();
+    };
     document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
+    menuRef.current?.addEventListener("keydown", keys);
+    const el = menuRef.current;
+    return () => {
+      document.removeEventListener("mousedown", close);
+      el?.removeEventListener("keydown", keys);
+    };
   }, [menu]);
   const isActivity = row.kind === "chat" || row.kind === "pdf" || row.kind === "whiteboard";
 
@@ -187,7 +208,7 @@ function Row({
           : new Date(row.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
       </span>
       <div className="hist-menu" ref={menuRef}>
-        <button type="button" className="ln-btn ln-btn--ghost ln-btn--sm" aria-label="More actions" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+        <button type="button" className="ln-btn ln-btn--ghost ln-btn--sm" aria-label={`More actions for ${row.title}`} aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
           ⋯
         </button>
         {menu && (
