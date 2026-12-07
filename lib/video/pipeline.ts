@@ -42,7 +42,8 @@ export async function runVideo(user: UserDoc, id: ObjectId) {
       v = (await videos.findOne({ _id: id }))!;
     }
 
-    await set({ stage: "voice" });
+    // Regenerating a scene keeps its narration, so the card shouldn't jump back to "Voice".
+    if (v.scenes.some((s) => !s.audioId)) await set({ stage: "voice" });
     for (let i = 0; i < v.scenes.length; i++) {
       if (v.scenes[i].audioId) continue;
       const voiced = await narrate(user, v, v.scenes[i]);

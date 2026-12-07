@@ -13,5 +13,13 @@ export const POST = handler(async (req, ctx: RouteContext<"/api/videos/[id]/retr
   assertIdle(v);
   await (await collections()).videos.updateOne({ _id: v._id }, { $set: { error: null, updatedAt: new Date() } });
   after(() => runVideo(user, v._id));
-  return json({ video: toVideoView({ ...v, error: null, stage: v.scenes.length ? "voice" : "script" }) });
+  // The stage the pipeline resumes at, so the card shows the right step straight away.
+  const stage = !v.scenes.length
+    ? "script"
+    : v.scenes.some((s) => !s.audioId)
+      ? "voice"
+      : v.scenes.some((s) => s.status === "pending")
+        ? "animating"
+        : "rendering";
+  return json({ video: toVideoView({ ...v, error: null, stage }) });
 });
