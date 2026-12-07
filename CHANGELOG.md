@@ -2,6 +2,11 @@
 
 All notable changes to Lantern. Newest first. The sidebar's "What's new" modal is rendered from this file.
 
+## [0.15.1] - 2026-12-07
+
+- When a provider is rate-limiting you, the step in chat now says "Mistral free tier is busy, retrying…" while Lumi waits, instead of looking stuck.
+- Regenerating a video scene or pressing Retry no longer jumps the progress back to "Voice".
+
 ## [0.15.0] - 2026-12-07
 
 - Free Mistral keys are paced at about one request per second per key, across every feature, with automatic retries when Mistral is busy. Fewer "rate-limited" errors.
