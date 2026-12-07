@@ -195,7 +195,9 @@ Optional: `AUTH_DISABLED=true` for single-user self-hosting (no sign-in). Provid
 - `lib/shared/`: types and constants shared with the browser (languages, providers, `Me`).
 - `lib/client/`: `api()` fetch helper and the shared `useMe()` profile store.
 - `app/api/`: route handlers. `proxy.ts`: page access rules.
-- `components/screens/`: one component per screen. `Main.tsx` (sign-in), `Onboarding.tsx`, `AuthCallback.tsx`, `Verify.tsx`, `Reset*.tsx` are live; the rest are still generated from the design markup.
+- `components/screens/`: one component per screen; feature folders (`components/chat`, `study`, `courses`, `session`, `settings`, …) hold the pieces.
+- `lib/feed`, `lib/memory`, `lib/video`, `lib/study`, `lib/courses`, `lib/teach`, `lib/ingest`: server logic per feature. `tests/`: `npm test`.
+- `video-worker/`: the sandboxed Manim renderer (spec 14).
 - `components/shell/`: AppShell, Sidebar, AppHeader, RightRail, ShellModals, OfflineBanner, ServiceWorker. Also `ProductTour.tsx`, `StatusPill.tsx`, `AuthShell.tsx`, `ThemeToggle.tsx`, `Brand.tsx`, `icons.tsx`.
 - `app/globals.css`: design tokens + `ln-*` components. `app/auth.css`: spec 01 screens, tour and menu styles. `app/shell.css`: spec 02 shell.
 
@@ -211,11 +213,13 @@ Optional: `AUTH_DISABLED=true` for single-user self-hosting (no sign-in). Provid
 | `/feed`, `/feed/deadlines/review` | Learning Feed and deadline review (spec 12) |
 | `/history`, `/whiteboard/[id]/replay` | History and owner replay of a finished lesson (spec 13) |
 | `/video/[token]` | Public shared explainer video (spec 14) |
-| `/courses`, `/marketplace`, `/files`, `/report`, `/settings/*` | Design screens inside the shell |
-| `/materials`, `/courses/[id]`, `/marketplace/[id]`, `/cheatsheet/[id]`, `/flashcards/[deckId]/edit`, `/quiz/[id]`, `/planner/[id]`, `/notes/[id]` | Placeholders naming the spec that builds them |
-| `/pdf-session/[id]`, `/whiteboard/[id]`, `/flashcards/[deckId]` | Full-screen sessions (`demo` id = design; others: placeholder) |
+| `/courses`, `/courses/[id]`, `/marketplace`, `/marketplace/[id]` | Your courses, course player, marketplace (spec 11) |
+| `/files`, `/files/[id]` | Knowledge base and file viewer (spec 06) |
+| `/materials`, `/cheatsheet/[id]`, `/flashcards/[deckId]/edit`, `/quiz/[id]`, `/planner/[id]`, `/notes/[id]`, `/gaps/[id]` | Study materials and their editors (spec 10) |
+| `/settings/*`, `/report` | Settings sections, issue report |
+| `/pdf-session/[id]`, `/whiteboard/[id]`, `/flashcards/[deckId]` | Full-screen sessions (`demo` id = design sample) |
 | `/whiteboard/tutorial` | Sample board |
-| `/replay/[token]`, `/share/[token]` | Public read-only links ("not available" until sharing is built) |
+| `/replay/[token]`, `/share/[token]` | Public read-only replay and shared conversation (say "no longer available" once revoked) |
 | `/toolbox/diagnostics`, `/offline` | System check, offline fallback (public) |
 | `/terms`, `/privacy` | Placeholders |
 
